@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NexaAI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #05060a;
+    --panel: #0d1018;
+    --panel2: #111522;
+    --border: rgba(255,255,255,.09);
+    --text: #ffffff;
+    --muted: #858da0;
+    --purple: #8b5cf6;
+    --purple2: #6d28d9;
+    --danger: #ff5d73;
+    --success: #42e69a;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(139,92,246,.20),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(109,40,217,.12),
+            transparent 30%
+        ),
+        var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.background-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(139,92,246,.12);
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.glow-one {
+    top: -100px;
+    left: -100px;
+}
+
+.glow-two {
+    bottom: -120px;
+    right: -100px;
+}
+
+/* =========================
+   LOGIN
+========================= */
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 450px;
+    max-width: 100%;
+    padding: 42px;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background: rgba(13,16,24,.92);
+    backdrop-filter: blur(25px);
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.55);
+    animation: cardIn .6s ease;
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.logo {
+    width: 62px;
+    height: 62px;
+    border-radius: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(
+            135deg,
+            var(--purple),
+            var(--purple2)
+        );
+    font-size: 27px;
+    font-weight: 900;
+    box-shadow:
+        0 10px 40px rgba(139,92,246,.3);
+}
+
+.login-card h1 {
+    margin-top: 22px;
+    font-size: 42px;
+}
+
+.login-card h1 span {
+    color: #a78bfa;
+}
+
+.small-title {
+    margin-top: 7px;
+    color: #737b8e;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.login-card h2 {
+    margin-top: 40px;
+    font-size: 24px;
+}
+
+.description {
+    margin-top: 8px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    margin-top: 27px;
+    margin-bottom: 8px;
+    color: #8b93a6;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+input {
+    width: 100%;
+    height: 55px;
+    padding: 0 17px;
+    border: 1px solid #292e3b;
+    border-radius: 14px;
+    background: #080a0f;
+    color: white;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(139,92,246,.12);
+}
+
+.primary-button {
+    width: 100%;
+    height: 55px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 14px;
+    background:
+        linear-gradient(
+            135deg,
+            var(--purple),
+            var(--purple2)
+        );
+    color: white;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 35px rgba(139,92,246,.25);
+}
+
+.primary-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.error-message {
+    min-height: 25px;
+    margin-top: 9px;
+    color: var(--danger);
+    font-size: 12px;
+}
+
+/* =========================
+   CONNECT
+========================= */
+
+.connect-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.connect-card {
+    width: 470px;
+    max-width: 100%;
+    padding: 45px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background: rgba(13,16,24,.94);
+    box-shadow: 0 30px 100px rgba(0,0,0,.5);
+}
+
+.connect-card .logo {
+    margin: auto;
+}
+
+.connect-card h1 {
+    margin-top: 25px;
+    font-size: 35px;
+}
+
+.connect-card h1 span {
+    color: #a78bfa;
+}
+
+.connect-card p {
+    margin-top: 10px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.code-box {
+    margin-top: 30px;
+    padding: 25px;
+    border: 1px solid rgba(139,92,246,.25);
+    border-radius: 18px;
+    background: rgba(139,92,246,.07);
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: 8px;
+}
+
+.timer {
+    margin-top: 15px;
+    color: #858da0;
+    font-size: 12px;
+}
+
+.connection-status {
+    margin-top: 15px;
+    color: #858da0;
+    font-size: 13px;
+}
+
+.secondary-button {
+    width: 100%;
+    height: 50px;
+    margin-top: 15px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #ffffff06;
+    color: white;
+}
+
+.secondary-button:hover {
+    background: #ffffff0c;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard {
+    min-height: 100vh;
+    display: flex;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 245px;
+    padding: 25px 15px;
+    background: rgba(8,10,15,.96);
+    border-right: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 4px 10px 25px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.mini-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        linear-gradient(
+            135deg,
+            var(--purple),
+            var(--purple2)
+        );
+    font-weight: 900;
+}
+
+.nav-button {
+    width: 100%;
+    height: 48px;
+    margin-bottom: 5px;
+    padding-left: 15px;
+    border: none;
+    border-radius: 11px;
+    background: transparent;
+    color: #777f91;
+    text-align: left;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    background: rgba(139,92,246,.12);
+    color: white;
+}
+
+.logout-button {
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    bottom: 20px;
+    height: 45px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: transparent;
+    color: #8b93a4;
+}
+
+.logout-button:hover {
+    color: #ff6b7c;
+    border-color: rgba(255,93,115,.3);
+}
+
+.main {
+    width: calc(100% - 245px);
+    margin-left: 245px;
+    padding: 35px;
+}
+
+.page {
+    max-width: 1050px;
+    margin: auto;
+}
+
+/* =========================
+   HOME
+========================= */
+
+.hero {
+    min-height: 360px;
+    padding: 55px;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background:
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(139,92,246,.20),
+            transparent 35%
+        ),
+        #0d1018;
+}
+
+.hero h1 {
+    margin-top: 15px;
+    font-size: clamp(42px, 7vw, 72px);
+    line-height: 1;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.info-card {
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--panel);
+}
+
+.info-card .icon {
+    font-size: 25px;
+}
+
+.info-card h3 {
+    margin-top: 15px;
+}
+
+.info-card p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================
+   BUILDER
+========================= */
+
+.section-title {
+    color: #7c8497;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.page-title {
+    margin-top: 12px;
+    font-size: 40px;
+}
+
+.builder-card {
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--panel);
+}
+
+textarea {
+    width: 100%;
+    min-height: 230px;
+    padding: 18px;
+    margin-top: 15px;
+    resize: vertical;
+    border: 1px solid #292e3b;
+    border-radius: 15px;
+    background: #080a0f;
+    color: white;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: var(--purple);
+}
+
+.builder-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.builder-actions button {
+    width: auto;
+    padding: 0 25px;
+}
+
+.ai-result {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid rgba(139,92,246,.2);
+    border-radius: 15px;
+    background: rgba(139,92,246,.06);
+    line-height: 1.6;
+}
+
+/* =========================
+   STUDIO
+========================= */
+
+.studio-card {
+    margin-top: 25px;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--panel);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 12px var(--success);
+}
+
+.connection-code-small {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 15px;
+    background: #080a0f;
+    border: 1px solid var(--border);
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0,0,0,.7);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+}
+
+.modal-card {
+    width: 400px;
+    max-width: 100%;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: #11141d;
+    box-shadow: 0 30px 100px #000;
+}
+
+.modal-card h2 {
+    font-size: 24px;
+}
+
+.modal-card p {
+    margin-top: 10px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    height: 48px;
+    border-radius: 11px;
+}
+
+.cancel {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: white;
+}
+
+.confirm {
+    border: none;
+    background: #d83d55;
+    color: white;
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    max-width: 320px;
+    padding: 15px 18px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #151923;
+    box-shadow: 0 15px 50px #000;
+    transform: translateY(30px);
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+    z-index: 200;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:800px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        width: 100%;
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 35px;
+    }
+
+    .login-card,
+    .connect-card {
+        padding: 30px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+
+<!-- =========================
+     LOGIN
+========================= -->
+
+<section id="loginScreen" class="login-screen">
+
+<div class="login-card">
+
+<div class="logo">N</div>
+
+<h1>Nexa<span>AI</span></h1>
+
+<div class="small-title">
+ROBLOX DEVELOPMENT PLATFORM
+</div>
+
+<h2>Welcome back</h2>
+
+<p class="description">
+Enter your Roblox username to continue.
+</p>
+
+<label for="username">
+ROBLOX USERNAME
+</label>
+
+<input
+    id="username"
+    type="text"
+    maxlength="20"
+    autocomplete="off"
+    placeholder="Enter username"
+>
+
+<div
+    id="loginError"
+    class="error-message"
+></div>
+
+<button
+    id="loginButton"
+    class="primary-button"
+>
+Continue
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CONNECTION
+========================= -->
+
+<section
+    id="connectScreen"
+    class="connect-screen hidden"
+>
+
+<div class="connect-card">
+
+<div class="logo">N</div>
+
+<h1>
+Connect <span>Studio</span>
+</h1>
+
+<p>
+Open your NexaAI Roblox Studio plugin
+and enter the code below.
+</p>
+
+<div
+    id="connectionCode"
+    class="code-box"
+>
+------
+</div>
+
+<div
+    id="timer"
+    class="timer"
+>
+Code generated locally
+</div>
+
+<div
+    id="connectionStatus"
+    class="connection-status"
+>
+Waiting for Studio connection...
+</div>
+
+<button
+    id="newCodeButton"
+    class="secondary-button"
+>
+Generate New Code
+</button>
+
+<button
+    id="continueButton"
+    class="primary-button"
+>
+Continue to NexaAI
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     DASHBOARD
+========================= -->
+
+<section
+    id="dashboard"
+    class="dashboard hidden"
+>
+
+<aside class="sidebar">
+
+<div class="brand">
+
+<div class="mini-logo">
+N
+</div>
+
+NexaAI
+
+</div>
+
+<button
+    class="nav-button active"
+    data-page="homePage"
+>
+🏠 Home
+</button>
+
+<button
+    class="nav-button"
+    data-page="builderPage"
+>
+✦ AI Builder
+</button>
+
+<button
+    class="nav-button"
+    data-page="studioPage"
+>
+⌘ Studio
+</button>
+
+<button
+    id="logoutButton"
+    class="logout-button"
+>
+Log out
+</button>
+
+</aside>
+
+
+<main class="main">
+
+
+<!-- HOME -->
+
+<div
+    id="homePage"
+    class="page"
+>
+
+<div class="hero">
+
+<div>
+
+<div class="small-title">
+WELCOME TO NEXAAI
+</div>
+
+<h1>
+Build Roblox<br>
+<span>better.</span>
+</h1>
+
+<p id="welcomeText">
+Your NexaAI workspace is ready.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="cards">
+
+<div class="info-card">
+
+<div class="icon">✦</div>
+
+<h3>AI Builder</h3>
+
+<p>
+Describe what you want to create
+and plan your Roblox project.
+</p>
+
+</div>
+
+
+<div class="info-card">
+
+<div class="icon">⌘</div>
+
+<h3>Studio</h3>
+
+<p>
+Connect your Roblox Studio
+workflow with NexaAI.
+</p>
+
+</div>
+
+
+<div class="info-card">
+
+<div class="icon">⚡</div>
+
+<h3>Fast Workflow</h3>
+
+<p>
+Keep your development ideas,
+projects and tools together.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- BUILDER -->
+
+<div
+    id="builderPage"
+    class="page hidden"
+>
+
+<div class="section-title">
+AI BUILDER
+</div>
+
+<h1 class="page-title">
+What are you building?
+</h1>
+
+<div class="builder-card">
+
+<textarea
+    id="builderInput"
+    placeholder="Example: Make a futuristic Roblox lobby with portals, a shop and a leaderboard..."
+></textarea>
+
+<div class="builder-actions">
+
+<button
+    id="generateButton"
+    class="primary-button"
+>
+Generate Idea
+</button>
+
+<button
+    id="clearButton"
+    class="secondary-button"
+>
+Clear
+</button>
+
+</div>
+
+<div
+    id="aiResult"
+    class="ai-result hidden"
+></div>
+
+</div>
+
+</div>
+
+
+<!-- STUDIO -->
+
+<div
+    id="studioPage"
+    class="page hidden"
+>
+
+<div class="section-title">
+ROBLOX STUDIO
+</div>
+
+<h1 class="page-title">
+Studio Connection
+</h1>
+
+<div class="studio-card">
+
+<h2>
+<span class="status-dot"></span>
+Connected
+</h2>
+
+<p
+    style="
+        margin-top:12px;
+        color:#858da0;
+    "
+>
+Your NexaAI workspace is ready.
+</p>
+
+<div
+    id="studioUsername"
+    style="
+        margin-top:25px;
+        font-weight:bold;
+    "
+>
+Roblox User
+</div>
+
+<div
+    id="smallCode"
+    class="connection-code-small"
+>
+------
+</div>
+
+</div>
+
+</div>
+
+
+</main>
+
+</section>
+
+
+<!-- =========================
+     LOGOUT MODAL
+========================= -->
+
+<div
+    id="logoutModal"
+    class="modal hidden"
+>
+
+<div class="modal-card">
+
+<h2>
+Log out?
+</h2>
+
+<p>
+Are you sure you want to log out
+of NexaAI?
+</p>
+
+<div class="modal-buttons">
+
+<button
+    id="cancelLogout"
+    class="cancel"
+>
+No, I'm not
+</button>
+
+<button
+    id="confirmLogout"
+    class="confirm"
+>
+Yes, I'm sure
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<script>
+
+/* =========================
+   STATE
+========================= */
+
+let username = "";
+let connectionCode = "";
+let codeSeconds = 300;
+let timerInterval = null;
+
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const loginScreen =
+    document.getElementById("loginScreen");
+
+const connectScreen =
+    document.getElementById("connectScreen");
+
+const dashboard =
+    document.getElementById("dashboard");
+
+const usernameInput =
+    document.getElementById("username");
+
+const loginButton =
+    document.getElementById("loginButton");
+
+const loginError =
+    document.getElementById("loginError");
+
+const connectionCodeElement =
+    document.getElementById("connectionCode");
+
+const timerElement =
+    document.getElementById("timer");
+
+const connectionStatus =
+    document.getElementById("connectionStatus");
+
+const toast =
+    document.getElementById("toast");
+
+
+/* =========================
+   TOAST
+========================= */
+
+function showToast(message) {
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+}
+
+
+/* =========================
+   ROBLOX USERNAME FORMAT
+========================= */
+
+function isValidUsernameFormat(name) {
+
+    if (!name) {
+        return false;
+    }
+
+    if (name.length < 3 || name.length > 20) {
+        return false;
+    }
+
+    return /^[A-Za-z0-9_]+$/.test(name);
+}
+
+
+/* =========================
+   LOGIN
+========================= */
+
+loginButton.addEventListener(
+    "click",
+    login
+);
+
+usernameInput.addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key === "Enter") {
+            login();
+        }
+
+    }
+);
+
+
+function login() {
+
+    loginError.textContent = "";
+
+    const value =
+        usernameInput.value.trim();
+
+
+    if (!value) {
+
+        loginError.textContent =
+            "Please enter your Roblox username.";
+
+        return;
+    }
+
+
+    if (!isValidUsernameFormat(value)) {
+
+        loginError.textContent =
+            "That is not a valid Roblox username.";
+
+        return;
+    }
+
+
+    /*
+       FRONTEND-ONLY LIMITATION:
+
+       This checks the username format,
+       not whether the Roblox account
+       actually exists.
+
+       Real Roblox verification requires
+       a backend.
+    */
+
+
+    username = value;
+
+
+    localStorage.setItem(
+        "nexa_username",
+        username
+    );
+
+
+    createConnectionCode();
+
+    loginScreen.classList.add("hidden");
+
+    connectScreen.classList.remove(
+        "hidden"
+    );
+
+
+    showToast(
+        "Username accepted."
+    );
+}
+
+
+/* =========================
+   CONNECTION CODE
+========================= */
+
+function generateCode() {
+
+    const characters =
+        "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+    let result = "";
+
+    for (let i = 0; i < 6; i++) {
+
+        result +=
+            characters[
+                Math.floor(
+                    Math.random() *
+                    characters.length
+                )
+            ];
+    }
+
+    return result;
+}
+
+
+function createConnectionCode() {
+
+    connectionCode =
+        generateCode();
+
+    connectionCodeElement.textContent =
+        connectionCode;
+
+    document.getElementById(
+        "smallCode"
+    ).textContent =
+        connectionCode;
+
+    document.getElementById(
+        "studioUsername"
+    ).textContent =
+        "Roblox user: " + username;
+
+
+    codeSeconds = 300;
+
+    clearInterval(timerInterval);
+
+    timerInterval =
+        setInterval(updateTimer, 1000);
+
+    connectionStatus.textContent =
+        "Waiting for Studio connection...";
+}
+
+
+function updateTimer() {
+
+    codeSeconds--;
+
+    if (codeSeconds <= 0) {
+
+        clearInterval(
+            timerInterval
+        );
+
+        timerElement.textContent =
+            "Code expired.";
+
+        connectionStatus.textContent =
+            "Generate a new code.";
+
+        return;
+    }
+
+
+    const minutes =
+        Math.floor(
+            codeSeconds / 60
+        );
+
+    const seconds =
+        codeSeconds % 60;
+
+
+    timerElement.textContent =
+        "Expires in " +
+        minutes +
+        ":" +
+        String(seconds).padStart(
+            2,
+            "0"
+        );
+}
+
+
+document
+    .getElementById("newCodeButton")
+    .addEventListener(
+        "click",
+        () => {
+
+            createConnectionCode();
+
+            showToast(
+                "New connection code generated."
+            );
+
+        }
+    );
+
+
+/* =========================
+   CONTINUE
+========================= */
+
+document
+    .getElementById("continueButton")
+    .addEventListener(
+        "click",
+        () => {
+
+            connectScreen.classList.add(
+                "hidden"
+            );
+
+            dashboard.classList.remove(
+                "hidden"
+            );
+
+            document.getElementById(
+                "welcomeText"
+            ).textContent =
+                "Welcome, " +
+                username +
+                ". Your workspace is ready.";
+
+        }
+    );
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+document
+    .querySelectorAll(".nav-button")
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                document
+                    .querySelectorAll(
+                        ".nav-button"
+                    )
+                    .forEach(item => {
+                        item.classList.remove(
+                            "active"
+                        );
+                    });
+
+                button.classList.add(
+                    "active"
+                );
+
+
+                document
+                    .querySelectorAll(
+                        ".page"
+                    )
+                    .forEach(page => {
+                        page.classList.add(
+                            "hidden"
+                        );
+                    });
+
+
+                document
+                    .getElementById(
+                        button.dataset.page
+                    )
+                    .classList.remove(
+                        "hidden"
+                    );
+            }
+        );
+
+    });
+
+
+/* =========================
+   AI BUILDER
+========================= */
+
+const builderInput =
+    document.getElementById(
+        "builderInput"
+    );
+
+const aiResult =
+    document.getElementById(
+        "aiResult"
+    );
+
+
+document
+    .getElementById("clearButton")
+    .addEventListener(
+        "click",
+        () => {
+
+            builderInput.value = "";
+
+            aiResult.classList.add(
+                "hidden"
+            );
+
+            aiResult.textContent = "";
+
+        }
+    );
+
+
+document
+    .getElementById("generateButton")
+    .addEventListener(
+        "click",
+        () => {
+
+            const prompt =
+                builderInput.value.trim();
+
+
+            if (!prompt) {
+
+                showToast(
+                    "Describe what you want to build first."
+                );
+
+                return;
+            }
+
+
+            aiResult.classList.remove(
+                "hidden"
+            );
+
+
+            aiResult.innerHTML =
+                "<strong>Project idea</strong><br><br>" +
+                "NexaAI would turn your request into " +
+                "a Roblox development plan here.<br><br>" +
+                "<span style='color:#858da0'>" +
+                escapeHTML(prompt) +
+                "</span>";
+
+
+            showToast(
+                "Idea generated."
+            );
+        }
+    );
+
+
+function escapeHTML(text) {
+
+    return text
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+
+/* =========================
+   LOGOUT
+========================= */
+
+const logoutModal =
+    document.getElementById(
+        "logoutModal"
+    );
+
+
+document
+    .getElementById("logoutButton")
+    .addEventListener(
+        "click",
+        () => {
+
+            logoutModal.classList.remove(
+                "hidden"
+            );
+
+        }
+    );
+
+
+document
+    .getElementById("cancelLogout")
+    .addEventListener(
+        "click",
+        () => {
+
+            logoutModal.classList.add(
+                "hidden"
+            );
+
+        }
+    );
+
+
+document
+    .getElementById("confirmLogout")
+    .addEventListener(
+        "click",
+        () => {
+
+            localStorage.removeItem(
+                "nexa_username"
+            );
+
+            clearInterval(
+                timerInterval
+            );
+
+            username = "";
+
+            connectionCode = "";
+
+            logoutModal.classList.add(
+                "hidden"
+            );
+
+            dashboard.classList.add(
+                "hidden"
+            );
+
+            connectScreen.classList.add(
+                "hidden"
+            );
+
+            loginScreen.classList.remove(
+                "hidden"
+            );
+
+            usernameInput.value = "";
+
+            loginError.textContent = "";
+
+            showToast(
+                "You have been logged out."
+            );
+
+        }
+    );
+
+
+/* =========================
+   RESTORE USERNAME
+========================= */
+
+const savedUsername =
+    localStorage.getItem(
+        "nexa_username"
+    );
+
+if (savedUsername) {
+
+    username = savedUsername;
+
+}
+
+
+/* =========================
+   ESC CLOSE MODAL
+========================= */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key === "Escape" &&
+            !logoutModal.classList.contains(
+                "hidden"
+            )
+        ) {
+
+            logoutModal.classList.add(
+                "hidden"
+            );
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
